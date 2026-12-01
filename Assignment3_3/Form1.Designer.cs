@@ -120,7 +120,7 @@ partial class Form1
         lblSubtitle.Name = "lblSubtitle";
         lblSubtitle.Size = new Size(575, 17);
         lblSubtitle.TabIndex = 1;
-        lblSubtitle.Text = "Assignment 3.3 — Windows Forms Controls, Enums (Monthofadmission), and DataGridView Operations";
+        lblSubtitle.Text = "20483 Assignment 3.3 — Windows Forms Controls, Enums (Monthofadmission), and DataGridView Operations";
 
         // 
         // grpStudentInfo

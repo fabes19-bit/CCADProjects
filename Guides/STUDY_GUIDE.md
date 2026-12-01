@@ -155,7 +155,7 @@ A living study guide tracking every core programming and OOP concept covered in 
 
 ---
 
-## Week 3 — Advanced C# Concepts & Algorithms (20483)
+## Week 3 — Programming in C# (20483)
 
 ### 12. String Mutability vs. StringBuilder (`System.Text.StringBuilder`)
 - **Projects:** `Assignment3_1`, `Assignment3_1_1`
@@ -472,6 +472,44 @@ A living study guide tracking every core programming and OOP concept covered in 
     }
     ```
 
+### 24. Abstract Inheritance in Windows Forms & `List<T>` Grid Binding
+- **Projects:** `Assignment3_4`
+- **Microsoft Learn Reference:** [*Abstract and Sealed Classes and Class Members - C# Programming Guide*](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/abstract-and-sealed-classes-and-class-members), [*List\<T\> Class*](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1), & [*BindingSource.ResetBindings Method*](https://learn.microsoft.com/en-us/dotnet/api/system.windows.forms.bindingsource.resetbindings)
+- **Abstract Base Class (`Beverage`) -> Derived Class (`Coffee`):**
+  - Marking `Beverage` as `abstract` establishes a shared contract for all drink types (common properties like `BeverageId`, `Name`, `Size`, `Price`, `IsHot`) while preventing direct instantiation (`new Beverage()` is invalid).
+  - Derived classes like `Coffee : Beverage` inherit all non-private base properties, chain their constructor via `: base(...)`, add specialized properties (`Roast`, `Origin`, `MilkType`, `EspressoShots`, `IsDecaf`), and **must** implement every `abstract` member (`override Category`, `override GetDescription()`):
+    ```csharp
+    public abstract class Beverage
+    {
+        public int BeverageId { get; set; }
+        public string Name { get; set; } = string.Empty;
+        public BeverageSize Size { get; set; }
+        public decimal Price { get; set; }
+        public bool IsHot { get; set; }
+
+        public abstract string Category { get; }
+        public abstract string GetDescription();
+    }
+
+    public class Coffee : Beverage
+    {
+        public RoastLevel Roast { get; set; }
+        public string Origin { get; set; } = string.Empty;
+        public override string Category => "Coffee";
+        public override string GetDescription() => $"{Size} {Name} ({Roast} Roast) - {Price:C}";
+    }
+    ```
+- **Using `List<T>` with `DataGridView` via `BindingSource.ResetBindings`:**
+  - Because `List<T>` does not implement `IBindingList`, adding or removing elements from `_coffees` does not automatically emit change events to `DataGridView`.
+  - Pairing `List<Coffee>` with a `BindingSource` and calling `_bindingSource.ResetBindings(false)` after any Add or Delete tells the grid to re-read the list items (`false` indicates data values changed, while the column schema stayed the same):
+    ```csharp
+    private readonly List<Coffee> _coffees = new List<Coffee>();
+    private readonly BindingSource _bindingSource = new BindingSource();
+
+    // After _coffees.Add(...) or _coffees.Remove(...):
+    _bindingSource.ResetBindings(false);
+    ```
+
 ---
 
 ## Interview & Exam Quick-Check Questions (Weeks 1–3)
@@ -492,3 +530,6 @@ A living study guide tracking every core programming and OOP concept covered in 
 15. **What is the purpose of `[STAThread]` on a Windows Forms `Main` entry point?** *(It sets the threading model to Single-Threaded Apartment, which is required for Windows message dispatching, COM interop, clipboard access, and native dialogs like file pickers.)*
 16. **How do you populate a Windows Forms `ComboBox` with all values from an `enum`?** *(By iterating over `Enum.GetValues<MyEnum>()` or `Enum.GetValues(typeof(MyEnum))` and calling `comboBox.Items.Add(val)`.)*
 17. **What property links a `DataGridView` column to a specific property of a model object?** *(`DataPropertyName` must match the public property name on the bound model class.)*
+18. **How can `DataGridView` display updates when bound to a standard `List<T>` instead of `BindingList<T>`?** *(Bind the `List<T>` through a `BindingSource` and call `_bindingSource.ResetBindings(false)` after adding or removing items so the grid re-reads the list.)*
+19. **Why declare `Beverage` as `abstract` while `Coffee` is a concrete class?** *(`Beverage` defines shared properties and enforces abstract contracts like `GetDescription()`, while preventing anyone from instantiating a generic non-specific beverage directly.)*
+20. **What does `: base(...)` do in the `Coffee` constructor?** *(Constructor chaining: it invokes the `Beverage` base class constructor to initialize inherited base properties before `Coffee` initializes its own properties.)*

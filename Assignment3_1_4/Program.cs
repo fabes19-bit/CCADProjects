@@ -28,7 +28,15 @@ namespace Assignment3_1_4
             if (!string.IsNullOrWhiteSpace(input))
             {
                 string[] parts = input.Split(new[] { ' ', ',', '\t' }, StringSplitOptions.RemoveEmptyEntries);
-                int[] userArray = Array.ConvertAll(parts, int.Parse);
+                var parsedList = new System.Collections.Generic.List<int>();
+                foreach (string part in parts)
+                {
+                    if (int.TryParse(part, out int val))
+                    {
+                        parsedList.Add(val);
+                    }
+                }
+                int[] userArray = parsedList.ToArray();
 
                 Console.WriteLine($"Input  : [{string.Join(",", userArray)}]");
                 ReplaceFirstConsecutiveOnes(userArray);

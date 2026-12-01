@@ -57,21 +57,35 @@ Quick-reference commands to run every project in `C:\Users\Administrator\CCADPro
 
 ## Week 3 — Programming in C# (20483)
 
+### Assignments 3.1 — Strings, Loops & Arrays
 | Project | Description | Run Command |
 | :--- | :--- | :--- |
-| **Assignment3_1** | Combined: Even numbers, leap year, count spaces, consecutive 1s | `dotnet run --project "C:\Users\Administrator\CCADProjects\Assignment3_1"` |
-| **Assignment3_1_1** | Return even numbers 2-98 using `StringBuilder` | `dotnet run --project "C:\Users\Administrator\CCADProjects\Assignment3_1_1"` |
-| **Assignment3_1_2** | `IfYearIsLeap` method (Gregorian rules) | `dotnet run --project "C:\Users\Administrator\CCADProjects\Assignment3_1_2"` |
+| **Assignment3_1** | Combined Runner: All 4 Assignment 3.1 questions | `dotnet run --project "C:\Users\Administrator\CCADProjects\Assignment3_1"` |
+| **Assignment3_1_1** | Return even numbers 2–98 using `StringBuilder` | `dotnet run --project "C:\Users\Administrator\CCADProjects\Assignment3_1_1"` |
+| **Assignment3_1_2** | `IfYearIsLeap` method (Gregorian leap year rules) | `dotnet run --project "C:\Users\Administrator\CCADProjects\Assignment3_1_2"` |
 | **Assignment3_1_3** | Count space characters in a string | `dotnet run --project "C:\Users\Administrator\CCADProjects\Assignment3_1_3"` |
 | **Assignment3_1_4** | Replace first occurrence of 2 consecutive 1s with 0s | `dotnet run --project "C:\Users\Administrator\CCADProjects\Assignment3_1_4"` |
-| **Assignment3_2** | Combined: All 5 Assignment 3.2 questions (Matrix, Overloading, Params/Out, Search) | `dotnet run --project "C:\Users\Administrator\CCADProjects\Assignment3_2"` |
+
+### Assignments 3.2 — 2D Arrays, Operator Overloading, `params`/`out` & Search
+| Project | Description | Run Command |
+| :--- | :--- | :--- |
+| **Assignment3_2** | Combined Runner: All 5 Assignment 3.2 questions | `dotnet run --project "C:\Users\Administrator\CCADProjects\Assignment3_2"` |
 | **Assignment3_2_1** | 2D rectangular array formatted in matrix layout (`\| 2 \| 3 \| 4 \|`) | `dotnet run --project "C:\Users\Administrator\CCADProjects\Assignment3_2_1"` |
 | **Assignment3_2_2** | Addition of two square matrices of the same size | `dotnet run --project "C:\Users\Administrator\CCADProjects\Assignment3_2_2"` |
-| **Assignment3_2_3** | Circle class overloading `+` and `-` operators for area calculations | `dotnet run --project "C:\Users\Administrator\CCADProjects\Assignment3_2_3"` |
+| **Assignment3_2_3** | `Circle` class overloading `+` and `-` operators for area calculations | `dotnet run --project "C:\Users\Administrator\CCADProjects\Assignment3_2_3"` |
 | **Assignment3_2_4** | Calculate total & average using `params double[]` and `out` parameters | `dotnet run --project "C:\Users\Administrator\CCADProjects\Assignment3_2_4"` |
-| **Assignment3_2_5** | Array linear search returning 0-based index or -1 | `dotnet run --project "C:\Users\Administrator\CCADProjects\Assignment3_2_5"` |
-| **Assignment3_3** | Windows Forms: Student Management System (Student class, MonthOfAdmission enum, DataGridView CRUD) | `dotnet run --project "C:\Users\Administrator\CCADProjects\Assignment3_3"` |
-| **Assignment3_3_2** | Windows Forms: Student class, MonthOfAdmission enum & DataGridView operations (Q2) | `dotnet run --project "C:\Users\Administrator\CCADProjects\Assignment3_3_2"` |
+| **Assignment3_2_5** | Array linear search returning 0-based index or `-1` | `dotnet run --project "C:\Users\Administrator\CCADProjects\Assignment3_2_5"` |
+
+### Assignments 3.3 — Windows Forms Controls, `enum` & Student Grid CRUD
+| Project | Description | Run Command |
+| :--- | :--- | :--- |
+| **Assignment3_3** | Windows Forms: Student Management System (`Student` class, `MonthOfAdmission` enum, `DataGridView` CRUD) | `dotnet run --project "C:\Users\Administrator\CCADProjects\Assignment3_3"` |
+| **Assignment3_3_2** | Windows Forms: Student Management System (Dedicated Q2 project) | `dotnet run --project "C:\Users\Administrator\CCADProjects\Assignment3_3_2"` |
+
+### Assignments 3.4 — Windows Forms, Abstract Base Class & Inheritance
+| Project | Description | Run Command |
+| :--- | :--- | :--- |
+| **Assignment3_4** | Windows Forms: Coffee Menu Manager (`abstract class Beverage` -> `Coffee : Beverage`, `List<Coffee>`, `DataGridView` Add/Delete) | `dotnet run --project "C:\Users\Administrator\CCADProjects\Assignment3_4"` |
 
 ---
 
