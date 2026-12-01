@@ -89,6 +89,15 @@ Quick-reference commands to run every project in `C:\Users\Administrator\CCADPro
 
 ---
 
+## Week 4 — Programming in C# (20483)
+
+### Assignments 4.1 — `Dictionary<TKey, TValue>` Phone & Address Book
+| Project | Description | Run Command |
+| :--- | :--- | :--- |
+| **Assignment4_1** | Windows Forms: Personal Phone / Address Book (`Person` class, `Dictionary<string, Person>`, Grid Display, Add, Delete with confirmation, Search by name) | `dotnet run --project "C:\Users\Administrator\CCADProjects\Assignment4_1"` |
+
+---
+
 ## Challenge Questions
 
 | Project | Description | Run Command |

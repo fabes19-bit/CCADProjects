@@ -81,6 +81,15 @@ Completed assignments, Windows Forms applications, challenge exercises, and coho
 
 ---
 
+## 20483 Programming in C# — Week 4
+
+### Assignments 4.1 — `Dictionary<TKey, TValue>` Phone & Address Book
+| Project | Question | Topic |
+| :--- | :--- | :--- |
+| `Assignment4_1` | Question 1 (WinForms) | Personal Phone / Address Book (`Person` class, `Dictionary<string, Person>`, Grid Display, Add/Delete with confirmation, Search by name) |
+
+---
+
 ## Challenge Questions
 
 | Project | Topic |

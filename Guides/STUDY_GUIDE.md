@@ -512,7 +512,36 @@ A living study guide tracking every core programming and OOP concept covered in 
 
 ---
 
-## Interview & Exam Quick-Check Questions (Weeks 1–3)
+## Week 4 — Programming in C# (20483)
+
+### 25. `Dictionary<TKey, TValue>` Collections & Fast Key Lookup
+- **Projects:** `Assignment4_1`
+- **Microsoft Learn Reference:** [*Dictionary\<TKey, TValue\> Class*](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2), [*Dictionary\<TKey, TValue\>.TryGetValue Method*](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2.trygetvalue), & [*StringComparer.OrdinalIgnoreCase*](https://learn.microsoft.com/en-us/dotnet/api/system.stringcomparer.ordinalignorecase)
+- **Core Concept & Performance ($O(1)$ Lookup):**
+  - `Dictionary<TKey, TValue>` stores **key-value pairs** backed by a hash table.
+  - Looking up, adding, or removing an item by key (`person.FullName`) approaches **$O(1)$ average time complexity** regardless of collection size, compared to $O(N)$ linear scans in a `List<T>`.
+  - **Key Uniqueness & Case-Insensitivity:**
+    Every key in a dictionary must be unique. Passing `StringComparer.OrdinalIgnoreCase` into the constructor ensures `"fabian rollins"` and `"Fabian Rollins"` resolve cleanly to the same contact key without throwing duplicate-casing mismatches:
+    ```csharp
+    private readonly Dictionary<string, Person> _contacts =
+        new Dictionary<string, Person>(StringComparer.OrdinalIgnoreCase);
+    ```
+- **Safe Lookups with `TryGetValue`:**
+  - Directly indexing `_contacts[name]` throws a `KeyNotFoundException` if the key does not exist.
+  - Using `TryGetValue(key, out value)` retrieves the `Person` object in a single hash lookup and returns `bool` (`true` if found, `false` if missing) without exceptions:
+    ```csharp
+    if (_contacts.TryGetValue(query, out Person? exactMatch))
+    {
+        // Found in O(1) time! Display exactMatch details
+    }
+    ```
+- **Displaying `Dictionary` Values in a `DataGridView`:**
+  - `DataGridView` expects an `IList` or `IListSource`, whereas `Dictionary<TKey, TValue>.Values` implements `ICollection<TValue>`.
+  - Converting `_contacts.Values.ToList()` (or sorting with LINQ `OrderBy(...)`) and assigning it to `_bindingSource.DataSource` binds cleanly to the grid columns.
+
+---
+
+## Interview & Exam Quick-Check Questions (Weeks 1–4)
 1. **Struct vs. Class:** What's the difference? *(Value type on stack vs. reference type on heap; structs don't support class inheritance.)*
 2. **Overloading vs. Overriding:** What's the difference? *(Overloading = same name, different signature, resolved at compile time; Overriding = derived class replaces `virtual`/`abstract` base method, resolved at runtime.)*
 3. **Why use `decimal` instead of `double` for money?** *(`decimal` uses base-10 floating point, avoiding binary rounding errors in financial calculations.)*
@@ -533,3 +562,6 @@ A living study guide tracking every core programming and OOP concept covered in 
 18. **How can `DataGridView` display updates when bound to a standard `List<T>` instead of `BindingList<T>`?** *(Bind the `List<T>` through a `BindingSource` and call `_bindingSource.ResetBindings(false)` after adding or removing items so the grid re-reads the list.)*
 19. **Why declare `Beverage` as `abstract` while `Coffee` is a concrete class?** *(`Beverage` defines shared properties and enforces abstract contracts like `GetDescription()`, while preventing anyone from instantiating a generic non-specific beverage directly.)*
 20. **What does `: base(...)` do in the `Coffee` constructor?** *(Constructor chaining: it invokes the `Beverage` base class constructor to initialize inherited base properties before `Coffee` initializes its own properties.)*
+21. **Why use `Dictionary<string, Person>` instead of `List<Person>` for a phone book search?** *(`Dictionary` uses a hash table for $O(1)$ average-time key lookup by name, whereas searching an unsorted `List<Person>` requires an $O(N)$ linear scan.)*
+22. **Why should you prefer `dictionary.TryGetValue(key, out value)` over `dictionary[key]`?** *(`dictionary[key]` throws `KeyNotFoundException` if missing, whereas `TryGetValue` safely returns `false` and performs only one hash lookup instead of `ContainsKey` + indexer doing two.)*
+23. **How do you make string keys in a `Dictionary<string, Person>` case-insensitive?** *(Pass `StringComparer.OrdinalIgnoreCase` into the `Dictionary` constructor.)*
