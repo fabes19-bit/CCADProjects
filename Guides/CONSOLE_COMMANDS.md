@@ -10,6 +10,7 @@ A running cheat sheet of PowerShell, `.NET CLI`, `Git`, and `VS Code` commands f
 | :--- | :--- |
 | `dotnet --version` | Check installed .NET SDK version (`10.0.403`) |
 | `dotnet new console -o ProjectName --use-program-main` | Create a new C# console app with classic `Program`/`Main` structure |
+| `dotnet new winforms -n ProjectName -o ProjectName` | Create a new C# Windows Forms desktop application (Weeks 3 & 4) |
 | `dotnet build` | Compile the project in the current folder |
 | `dotnet build "C:\Path\To\Project"` | Compile a specific project without `cd`-ing into it |
 | `dotnet run` | Build and run the project in the current folder |
