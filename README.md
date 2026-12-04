@@ -88,6 +88,11 @@ Completed assignments, Windows Forms applications, challenge exercises, and coho
 | :--- | :--- | :--- |
 | `Assignment4_1` | Question 1 (WinForms) | Personal Phone / Address Book (`Person` class, `Dictionary<string, Person>`, Grid Display, Add/Delete with confirmation, Search by name) |
 
+### Assignments 4.2 — Mini Learning Management System (Teacher Role)
+| Project | Question | Topic |
+| :--- | :--- | :--- |
+| `Assignment4_2` | Question 1 (Multi-Form WinForms) | Teacher Login (`Teacher` / `Admin`) -> Student Dashboard (`Student` class, `List<Student>`, Add/Delete, Highest GPA export to `.txt`) |
+
 ---
 
 ## Challenge Questions

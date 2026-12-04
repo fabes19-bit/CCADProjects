@@ -539,6 +539,28 @@ A living study guide tracking every core programming and OOP concept covered in 
   - `DataGridView` expects an `IList` or `IListSource`, whereas `Dictionary<TKey, TValue>.Values` implements `ICollection<TValue>`.
   - Converting `_contacts.Values.ToList()` (or sorting with LINQ `OrderBy(...)`) and assigning it to `_bindingSource.DataSource` binds cleanly to the grid columns.
 
+### 26. Multi-Form WinForms Navigation, LINQ Extremes & Text File Export
+- **Projects:** `Assignment4_2`
+- **Microsoft Learn Reference:** [*Form.ShowDialog Method*](https://learn.microsoft.com/en-us/dotnet/api/system.windows.forms.form.showdialog), [*Enumerable.OrderByDescending Method*](https://learn.microsoft.com/en-us/dotnet/api/system.linq.enumerable.orderbydescending), [*StreamWriter Class*](https://learn.microsoft.com/en-us/dotnet/api/system.io.streamwriter), & [*SaveFileDialog Class*](https://learn.microsoft.com/en-us/dotnet/api/system.windows.forms.savefiledialog)
+- **Multi-Form Application Flow (`LoginForm` -> `TeacherDashboardForm`):**
+  - `Application.Run(new LoginForm())` makes `LoginForm` the main message-loop form.
+  - When authentication succeeds (`UserId == "Teacher"` and `Password == "Admin"`), call `Hide()` on the login form and open the second form modally via `using var dashboard = new TeacherDashboardForm(userId); dashboard.ShowDialog();`.
+  - Check a public flag such as `dashboard.IsLoggedOut` after `ShowDialog()` returns so closing via the `X` cleanly shuts down the app (`Close()`), whereas clicking **Logout** returns safely to the sign-in screen (`Show()`).
+- **Password Input Masking (`UseSystemPasswordChar`):**
+  - Setting `txtPassword.UseSystemPasswordChar = true` renders OS-standard masked password dots (`••••`) while keeping underlying characters intact; toggling it with a `CheckBox` implements a safe "Show password" control.
+- **Finding Highest GPA via LINQ & Exporting to `.txt`:**
+  - Use `OrderByDescending` to rank students by GPA:
+    ```csharp
+    Student topStudent = _students.OrderByDescending(s => s.Gpa).ThenBy(s => s.StudentId).First();
+    ```
+  - Persist the details safely using `StreamWriter` wrapped in a `using` statement (optionally choosing custom paths with `SaveFileDialog`) so buffers flush and file handles release deterministically:
+    ```csharp
+    using (StreamWriter writer = new StreamWriter(filePath, append: false))
+    {
+        writer.WriteLine(topStudent.FormatTextReport());
+    }
+    ```
+
 ---
 
 ## Interview & Exam Quick-Check Questions (Weeks 1–4)
@@ -565,3 +587,5 @@ A living study guide tracking every core programming and OOP concept covered in 
 21. **Why use `Dictionary<string, Person>` instead of `List<Person>` for a phone book search?** *(`Dictionary` uses a hash table for $O(1)$ average-time key lookup by name, whereas searching an unsorted `List<Person>` requires an $O(N)$ linear scan.)*
 22. **Why should you prefer `dictionary.TryGetValue(key, out value)` over `dictionary[key]`?** *(`dictionary[key]` throws `KeyNotFoundException` if missing, whereas `TryGetValue` safely returns `false` and performs only one hash lookup instead of `ContainsKey` + indexer doing two.)*
 23. **How do you make string keys in a `Dictionary<string, Person>` case-insensitive?** *(Pass `StringComparer.OrdinalIgnoreCase` into the `Dictionary` constructor.)*
+24. **Why should a `LoginForm` use `Hide()` + `dashboard.ShowDialog()` instead of just `Close()` when opening a second form?** *(Because `Application.Run(new LoginForm())` exits the entire application thread as soon as the startup `LoginForm` closes; hiding it keeps the app alive until the dashboard exits or logs out.)*
+25. **Why set `UseSystemPasswordChar = true` instead of `PasswordChar = '*'` on modern Windows Forms login boxes?** *(`UseSystemPasswordChar` delegates masking to the native OS edit control theme (`●`), preventing copy/paste leaks and ensuring consistent accessibility behavior.)*

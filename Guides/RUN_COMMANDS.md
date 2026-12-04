@@ -96,6 +96,11 @@ Quick-reference commands to run every project in `C:\Users\Administrator\CCADPro
 | :--- | :--- | :--- |
 | **Assignment4_1** | Windows Forms: Personal Phone / Address Book (`Person` class, `Dictionary<string, Person>`, Grid Display, Add, Delete with confirmation, Search by name) | `dotnet run --project "C:\Users\Administrator\CCADProjects\Assignment4_1"` |
 
+### Assignments 4.2 — Mini Learning Management System (Teacher Role)
+| Project | Description | Run Command |
+| :--- | :--- | :--- |
+| **Assignment4_2** | Multi-Form Windows Forms: Teacher Login (`Teacher`/`Admin`) -> Student Dashboard (`Student` class, `List<Student>`, Add/Delete, Highest GPA `.txt` export) | `dotnet run --project "C:\Users\Administrator\CCADProjects\Assignment4_2"` |
+
 ---
 
 ## Challenge Questions
