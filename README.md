@@ -11,7 +11,6 @@ Completed assignments, Windows Forms applications, challenge exercises, and coho
 | [`Guides/STUDY_GUIDE.md`](Guides/STUDY_GUIDE.md) | Comprehensive C#/.NET study guide with code examples and Microsoft Learn references |
 | [`Guides/RUN_COMMANDS.md`](Guides/RUN_COMMANDS.md) | Categorized directory of `dotnet run` commands for every project |
 | [`Guides/CONSOLE_COMMANDS.md`](Guides/CONSOLE_COMMANDS.md) | PowerShell, `.NET CLI`, `Git`, and VS Code command reference |
-| [`Guides/UI_DESIGN_STYLE.md`](Guides/UI_DESIGN_STYLE.md) | Signature UI & Dashboard Aesthetic Spec ("Obsidian Pulse": Dark Mode + Electric Cyan/Teal) |
 
 ---
 
