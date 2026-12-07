@@ -561,6 +561,51 @@ A living study guide tracking every core programming and OOP concept covered in 
     }
     ```
 
+### 27. Programming to an Interface (`ICalculator` & `Math`) in Windows Forms
+- **Projects:** `Assignment4_1_2`
+- **Microsoft Learn Reference:** [*Interfaces - C# Programming Guide*](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/types/interfaces) & [*Delegates and Func<T1, T2, TResult>*](https://learn.microsoft.com/en-us/dotnet/api/system.func-3)
+- **What Is an Interface?**
+  - An `interface` defines a pure **contract** (method signatures, properties, events) with zero implementation state (no instance fields).
+  - Any class (`Math : ICalculator`) implementing the interface **must** provide public implementations for every declared member:
+    ```csharp
+    public interface ICalculator
+    {
+        double Add(double a, double b);
+        double Subtract(double a, double b);
+        double Multiply(double a, double b);
+        double Divide(double a, double b);
+    }
+
+    public class Math : ICalculator
+    {
+        public double Add(double a, double b) => a + b;
+        public double Subtract(double a, double b) => a - b;
+        public double Multiply(double a, double b) => a * b;
+        public double Divide(double a, double b) => b == 0 ? throw new DivideByZeroException() : a / b;
+    }
+    ```
+- **Decoupling UI from Logic & Passing Methods via `Func<double, double, double>`:**
+  - The WinForms `Form1` declares its dependency by the interface type (`private readonly ICalculator _calculator = new Assignment4_1_2.Math();`), meaning the UI depends on the *contract* rather than concrete internals.
+  - Note: Naming a custom class `Math` works cleanly inside your namespace, just qualify `Assignment4_1_2.Math` if `System.Math` is also in scope.
+
+### 28. Tiered Conditional Billing (`decimal`) & Array Frequency / Uniqueness
+- **Projects:** `Assignment4_3`, `Assignment4_3_1`, `Assignment4_3_2`, `Assignment4_3_3`
+- **Microsoft Learn Reference:** [*Floating-point numeric types (decimal) - C# reference*](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/floating-point-numeric-types) & [*Dictionary<TKey, TValue> Class*](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2)
+- **Tiered Slab Calculation (`Assignment4_3_1`):**
+  - Use `decimal` (`1.20m`, `0.15m`) instead of `double` for billing and surcharges so currency math avoids binary floating-point rounding drift.
+  - Evaluate mutually exclusive unit brackets sequentially from lowest to highest (`< 200`, `< 400`, `< 600`, `>= 600`), then apply the `15%` surcharge when `amountCharges > 400m`.
+- **Counting Element Frequency & Finding Unique Items (`Assignment4_3_2`, `Assignment4_3_3`):**
+  - Using a `Dictionary<int, int>` frequency map reduces counting from $O(N^2)$ nested loops down to **$O(N)$ linear time**:
+    ```csharp
+    var freq = new Dictionary<int, int>();
+    foreach (int item in arr)
+    {
+        freq[item] = freq.TryGetValue(item, out int count) ? count + 1 : 1;
+    }
+    ```
+  - **Frequency (`Assignment4_3_2`):** Iterate `foreach (var kvp in freq)` to print each distinct value and how many times it occurred.
+  - **Unique Elements (`Assignment4_3_3`):** Elements occurring strictly once satisfy `freq[item] == 1`.
+
 ---
 
 ## Interview & Exam Quick-Check Questions (Weeks 1–4)
@@ -589,3 +634,6 @@ A living study guide tracking every core programming and OOP concept covered in 
 23. **How do you make string keys in a `Dictionary<string, Person>` case-insensitive?** *(Pass `StringComparer.OrdinalIgnoreCase` into the `Dictionary` constructor.)*
 24. **Why should a `LoginForm` use `Hide()` + `dashboard.ShowDialog()` instead of just `Close()` when opening a second form?** *(Because `Application.Run(new LoginForm())` exits the entire application thread as soon as the startup `LoginForm` closes; hiding it keeps the app alive until the dashboard exits or logs out.)*
 25. **Why set `UseSystemPasswordChar = true` instead of `PasswordChar = '*'` on modern Windows Forms login boxes?** *(`UseSystemPasswordChar` delegates masking to the native OS edit control theme (`●`), preventing copy/paste leaks and ensuring consistent accessibility behavior.)*
+26. **What is the difference between an `interface` and an `abstract class` in C#?** *(A class can implement multiple interfaces but inherit from only one abstract base class; abstract classes can hold instance fields and constructors, whereas interfaces define pure behavioral contracts.)*
+27. **Why use `Dictionary<int, int>` to count array element frequencies instead of nested `for` loops?** *(A dictionary frequency map runs in $O(N)$ linear time with a single pass over the array, compared to $O(N^2)$ for nested loops.)*
+28. **Why should electricity bills and financial surcharges use `decimal` instead of `double`?** *(`decimal` uses base-10 arithmetic, preventing binary floating-point rounding inaccuracies in cents and percentage calculations.)*

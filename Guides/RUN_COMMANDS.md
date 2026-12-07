@@ -91,15 +91,24 @@ Quick-reference commands to run every project in `C:\Users\Administrator\CCADPro
 
 ## Week 4 — Programming in C# (20483)
 
-### Assignments 4.1 — `Dictionary<TKey, TValue>` Phone & Address Book
+### Assignments 4.1 — `Dictionary<TKey, TValue>` Phone Book & `ICalculator` Interface
 | Project | Description | Run Command |
 | :--- | :--- | :--- |
 | **Assignment4_1** | Windows Forms: Personal Phone / Address Book (`Person` class, `Dictionary<string, Person>`, Grid Display, Add, Delete with confirmation, Search by name) | `dotnet run --project "C:\Users\Administrator\CCADProjects\Assignment4_1"` |
+| **Assignment4_1_2** | Windows Forms: Calculator using `ICalculator` interface implemented by `Math` class | `dotnet run --project "C:\Users\Administrator\CCADProjects\Assignment4_1_2"` |
 
 ### Assignments 4.2 — Mini Learning Management System (Teacher Role)
 | Project | Description | Run Command |
 | :--- | :--- | :--- |
 | **Assignment4_2** | Multi-Form Windows Forms: Teacher Login (`Teacher`/`Admin`) -> Student Dashboard (`Student` class, `List<Student>`, Add/Delete, Highest GPA `.txt` export) | `dotnet run --project "C:\Users\Administrator\CCADProjects\Assignment4_2"` |
+
+### Assignments 4.3 — Tiered Billing & Array Frequency / Uniqueness
+| Project | Description | Run Command |
+| :--- | :--- | :--- |
+| **Assignment4_3** | Combined Runner: All 3 Assignment 4.3 questions | `dotnet run --project "C:\Users\Administrator\CCADProjects\Assignment4_3"` |
+| **Assignment4_3_1** | Customer Electricity Bill calculator (tiered rates + 15% surcharge over `$400`) | `dotnet run --project "C:\Users\Administrator\CCADProjects\Assignment4_3_1"` |
+| **Assignment4_3_2** | Count frequency of each element in an array | `dotnet run --project "C:\Users\Administrator\CCADProjects\Assignment4_3_2"` |
+| **Assignment4_3_3** | Print all unique elements in an array | `dotnet run --project "C:\Users\Administrator\CCADProjects\Assignment4_3_3"` |
 
 ---
 

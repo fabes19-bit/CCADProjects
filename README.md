@@ -83,15 +83,24 @@ Completed assignments, Windows Forms applications, challenge exercises, and coho
 
 ## 20483 Programming in C# — Week 4
 
-### Assignments 4.1 — `Dictionary<TKey, TValue>` Phone & Address Book
+### Assignments 4.1 — `Dictionary<TKey, TValue>` Phone Book & `ICalculator` Interface
 | Project | Question | Topic |
 | :--- | :--- | :--- |
 | `Assignment4_1` | Question 1 (WinForms) | Personal Phone / Address Book (`Person` class, `Dictionary<string, Person>`, Grid Display, Add/Delete with confirmation, Search by name) |
+| `Assignment4_1_2` | Question 2 (WinForms) | Simple Calculator (`ICalculator` interface implemented by `Math` class, TextBoxes, Operation Buttons, History) |
 
 ### Assignments 4.2 — Mini Learning Management System (Teacher Role)
 | Project | Question | Topic |
 | :--- | :--- | :--- |
 | `Assignment4_2` | Question 1 (Multi-Form WinForms) | Teacher Login (`Teacher` / `Admin`) -> Student Dashboard (`Student` class, `List<Student>`, Add/Delete, Highest GPA export to `.txt`) |
+
+### Assignments 4.3 — Tiered Billing & Array Frequency / Uniqueness
+| Project | Question | Topic |
+| :--- | :--- | :--- |
+| `Assignment4_3` | Combined Runner | Interactive menu for all 3 Assignment 4.3 questions |
+| `Assignment4_3_1` | Question 1 | Customer Electricity Bill calculator (tiered unit rates + 15% surcharge over `$400`) |
+| `Assignment4_3_2` | Question 2 | Count frequency of each element in an array (`Dictionary<int, int>`) |
+| `Assignment4_3_3` | Question 3 | Print all unique elements in an array (elements with frequency `1`) |
 
 ---
 
