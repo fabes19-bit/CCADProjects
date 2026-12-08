@@ -104,6 +104,27 @@ Completed assignments, Windows Forms applications, challenge exercises, and coho
 
 ---
 
+## Data Structures and Algorithms — Week 5
+
+### Assignment 5.1 — Digit Math, Integer Palindrome & `HashSet<T>` Duplicates
+| Project | Question | Topic |
+| :--- | :--- | :--- |
+| `Assignment5_1` | Combined Runner | Interactive menu for all 3 Assignment 5.1 questions |
+| `Assignment5_1_1` | Question 1 | Integer Palindrome check without string conversion (`O(1)` space half-reversal) |
+| `Assignment5_1_2` | Question 2 | Sum of individual digits of a number (`% 10` and `/ 10`) |
+| `Assignment5_1_3` | Question 3 | Contains Duplicate check in an integer array (`HashSet<int>`) |
+
+### Assignment 5.2 — Reverse String Scan & Recursion Fundamentals
+| Project | Question | Topic |
+| :--- | :--- | :--- |
+| `Assignment5_2` | Combined Runner | Interactive menu for all 4 Assignment 5.2 questions |
+| `Assignment5_2_1` | Question 1 | Length of Last Word (`O(N)` reverse scan skipping trailing spaces) |
+| `Assignment5_2_2` | Question 2 | Print first `n` natural numbers (`1` to `n`) using recursion |
+| `Assignment5_2_3` | Question 3 | Print numbers from `n` to `1` using recursion |
+| `Assignment5_2_4` | Question 4 | Check whether a string is a Palindrome using recursion |
+
+---
+
 ## Challenge Questions
 
 | Project | Topic |

@@ -112,6 +112,27 @@ Quick-reference commands to run every project in `C:\Users\Administrator\CCADPro
 
 ---
 
+## Week 5 — Data Structures and Algorithms
+
+### Assignment 5.1 — Digit Math, Integer Palindrome & `HashSet<T>`
+| Project | Description | Run Command |
+| :--- | :--- | :--- |
+| **Assignment5_1** | Combined Runner: All 3 Assignment 5.1 questions | `dotnet run --project "C:\Users\Administrator\CCADProjects\Assignment5_1"` |
+| **Assignment5_1_1** | Integer Palindrome check (`121 -> true`, `-121 -> false`) | `dotnet run --project "C:\Users\Administrator\CCADProjects\Assignment5_1_1"` |
+| **Assignment5_1_2** | Sum of individual digits of a given number (`1234 -> 10`) | `dotnet run --project "C:\Users\Administrator\CCADProjects\Assignment5_1_2"` |
+| **Assignment5_1_3** | Detect duplicates in `int[]` using `HashSet<int>` | `dotnet run --project "C:\Users\Administrator\CCADProjects\Assignment5_1_3"` |
+
+### Assignment 5.2 — String Scanning & Recursion
+| Project | Description | Run Command |
+| :--- | :--- | :--- |
+| **Assignment5_2** | Combined Runner: All 4 Assignment 5.2 questions | `dotnet run --project "C:\Users\Administrator\CCADProjects\Assignment5_2"` |
+| **Assignment5_2_1** | Length of last word (`"   fly me   to   the moon  " -> 4`) | `dotnet run --project "C:\Users\Administrator\CCADProjects\Assignment5_2_1"` |
+| **Assignment5_2_2** | Print first `n` natural numbers (`1..n`) via recursion | `dotnet run --project "C:\Users\Administrator\CCADProjects\Assignment5_2_2"` |
+| **Assignment5_2_3** | Print numbers `n` down to `1` via recursion | `dotnet run --project "C:\Users\Administrator\CCADProjects\Assignment5_2_3"` |
+| **Assignment5_2_4** | Check if string is Palindrome using recursion (`RADAR`) | `dotnet run --project "C:\Users\Administrator\CCADProjects\Assignment5_2_4"` |
+
+---
+
 ## Challenge Questions
 
 | Project | Description | Run Command |

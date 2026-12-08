@@ -608,7 +608,69 @@ A living study guide tracking every core programming and OOP concept covered in 
 
 ---
 
-## Interview & Exam Quick-Check Questions (Weeks 1–4)
+## Week 5 — Data Structures and Algorithms
+
+### 29. Modulo Arithmetic, Digit Extraction & Half-Integer Palindromes
+- **Projects:** `Assignment5_1`, `Assignment5_1_1`, `Assignment5_1_2`
+- **Microsoft Learn Reference:** [*Arithmetic operators (C# reference) - Remainder operator `%`*](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/arithmetic-operators#remainder-operator-) & [*Integer numeric types*](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/integral-numeric-types)
+- **Modulo (`% 10`) & Integer Division (`/ 10`):**
+  - `number % 10` isolates the rightmost base-10 digit; `number / 10` strips the rightmost digit off an integer.
+  - Repeating this inside a `while (remaining > 0)` loop extracts every digit in $O(\log_{10} N)$ time and $O(1)$ space without allocating strings.
+- **Integer Palindrome Without Strings (`Assignment5_1_1`):**
+  - Negative numbers (`x < 0`) and multiples of 10 except 0 (`x % 10 == 0 && x != 0`) cannot be palindromes.
+  - Reversing only the **second half** of `x` (`while (x > reversedHalf)`) avoids integer overflow completely:
+    ```csharp
+    int reversedHalf = 0;
+    while (x > reversedHalf)
+    {
+        reversedHalf = (reversedHalf * 10) + (x % 10);
+        x /= 10;
+    }
+    return x == reversedHalf || x == reversedHalf / 10; // Handles even & odd digit counts
+    ```
+
+### 30. `HashSet<T>` for $O(1)$ Duplicate Detection
+- **Projects:** `Assignment5_1`, `Assignment5_1_3`
+- **Microsoft Learn Reference:** [*HashSet\<T\> Class (.NET API)*](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.hashset-1) & [*HashSet\<T\>.Add Method*](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.hashset-1.add)
+- **Why `HashSet<int>` Beats Sorting or Nested Loops:**
+  - Nested loops take $O(N^2)$ time; sorting takes $O(N \log N)$ and mutates array order.
+  - `HashSet<int>.Add(num)` returns `bool`: `true` if inserted, `false` if already present — allowing a single $O(N)$ pass with immediate early return:
+    ```csharp
+    var seen = new HashSet<int>();
+    foreach (int num in nums)
+    {
+        if (!seen.Add(num)) return true;
+    }
+    return false;
+    ```
+
+### 31. Reverse Two-Pointer String Scanning ($O(1)$ Space)
+- **Projects:** `Assignment5_2`, `Assignment5_2_1`
+- **Microsoft Learn Reference:** [*Strings - C# Programming Guide*](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/strings/)
+- **Avoiding Unnecessary Allocations:**
+  - Calling `s.Trim().Split(' ')` creates a trimmed copy of the string *plus* an array of word substrings ($O(N)$ extra heap memory).
+  - Starting an index pointer at `s.Length - 1`, skipping trailing `' '` characters, and then counting non-space characters solves the problem in **$O(1)$ auxiliary space** and stops as soon as the last word finishes.
+
+### 32. Recursion Fundamentals: Base Case, Head Recursion & Tail Recursion
+- **Projects:** `Assignment5_2`, `Assignment5_2_2`, `Assignment5_2_3`, `Assignment5_2_4`
+- **Microsoft Learn Reference:** [*Methods - C# Programming Guide (Recursive calls)*](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/methods) & [*Strings and Char Case-Insensitive Comparison*](https://learn.microsoft.com/en-us/dotnet/api/system.char.toupperinvariant)
+- **Anatomy of Every Recursive Method:**
+  1. **Base Case:** Condition that stops recursion (without it, frames overflow the call stack causing `StackOverflowException`).
+  2. **Recursive Case:** Reduces the problem toward the base case (e.g., `n - 1` or `(left + 1, right - 1)`).
+- **Execution Order (Stack Unwinding vs. Immediate Print):**
+  - **Head Recursion (`1..n` in `Assignment5_2_2`):** Recurse *before* printing (`PrintNaturalAscending(n - 1)` then `Console.Write(n)`). Output occurs as the call stack unwinds from `1` up to `n`.
+  - **Tail Recursion (`n..1` in `Assignment5_2_3`):** Print *before* recursing (`Console.Write(n)` then `PrintNaturalDescending(n - 1)`). Output prints immediately on the way down from `n` to `1`.
+- **Recursive Palindrome (`Assignment5_2_4`):**
+  - Compares outer characters `s[left]` and `s[right]`:
+    ```csharp
+    if (left >= right) return true;
+    if (char.ToUpperInvariant(s[left]) != char.ToUpperInvariant(s[right])) return false;
+    return IsPalindromeRecursive(s, left + 1, right - 1);
+    ```
+
+---
+
+## Interview & Exam Quick-Check Questions (Weeks 1–5)
 1. **Struct vs. Class:** What's the difference? *(Value type on stack vs. reference type on heap; structs don't support class inheritance.)*
 2. **Overloading vs. Overriding:** What's the difference? *(Overloading = same name, different signature, resolved at compile time; Overriding = derived class replaces `virtual`/`abstract` base method, resolved at runtime.)*
 3. **Why use `decimal` instead of `double` for money?** *(`decimal` uses base-10 floating point, avoiding binary rounding errors in financial calculations.)*
@@ -637,3 +699,15 @@ A living study guide tracking every core programming and OOP concept covered in 
 26. **What is the difference between an `interface` and an `abstract class` in C#?** *(A class can implement multiple interfaces but inherit from only one abstract base class; abstract classes can hold instance fields and constructors, whereas interfaces define pure behavioral contracts.)*
 27. **Why use `Dictionary<int, int>` to count array element frequencies instead of nested `for` loops?** *(A dictionary frequency map runs in $O(N)$ linear time with a single pass over the array, compared to $O(N^2)$ for nested loops.)*
 28. **Why should electricity bills and financial surcharges use `decimal` instead of `double`?** *(`decimal` uses base-10 arithmetic, preventing binary floating-point rounding inaccuracies in cents and percentage calculations.)*
+29. **How can you check if an integer is a palindrome without converting it to a `string`?** *(Reject negatives and trailing-zero non-zero numbers; reverse only half the digits via `% 10` and `/ 10` while `x > reversedHalf`, then compare `x == reversedHalf || x == reversedHalf / 10`.)*
+30. **Why does `HashSet<T>.Add(item)` simplify duplicate detection?** *(`Add` returns `false` if the element is already in the hash set, letting you detect duplicates in $O(1)$ average lookup time per element without calling `Contains` first.)*
+31. **What happens if a recursive method is missing or never reaches its base case?** *(Each call pushes a new stack frame onto the thread call stack until memory is exhausted, throwing an unrecoverable `StackOverflowException`.)*
+32. **What determines whether a recursive printer outputs `1..n` vs. `n..1`?** *(Order of work relative to the recursive call: recursing *before* printing (`1..n`) prints during stack unwinding; printing *before* recursing (`n..1`) prints on descent.)*
+
+---
+
+## Full Cohort Syllabus, Schedule & Learning Path
+
+For the complete 18-week **MSSA CCAD24** curriculum guide, current Educate 360 progress tracker (Sections `01–22`), DSA-through-Capstone learning path, certification roadmap (`AZ-900` / `AI-900` / `AI-901T00`), and Professional Development plan, see:
+
+- [`MSSA_CCAD24_COMPLETE_GUIDE.md`](MSSA_CCAD24_COMPLETE_GUIDE.md) *(synced with [`c:\Users\Administrator\.openclaw\workspace\guides\MSSA_CCAD24_COMPLETE_GUIDE.md`](file:///c:/Users/Administrator/.openclaw/workspace/guides/MSSA_CCAD24_COMPLETE_GUIDE.md))*

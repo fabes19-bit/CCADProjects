@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "Assignment5_1_3/1.0.0": {
+        "runtime": {
+          "Assignment5_1_3.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "Assignment5_1_3/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}
