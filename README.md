@@ -1,16 +1,6 @@
 # MSSA CCAD — C# & .NET Cohort Projects
 
-Completed assignments, Windows Forms applications, challenge exercises, and cohort study guides for **MSSA CCAD** (Fabian Rollins).
-
----
-
-## Course Guides & Documentation
-
-| Guide | Purpose |
-| :--- | :--- |
-| [`Guides/STUDY_GUIDE.md`](Guides/STUDY_GUIDE.md) | Comprehensive C#/.NET study guide with code examples and Microsoft Learn references |
-| [`Guides/RUN_COMMANDS.md`](Guides/RUN_COMMANDS.md) | Categorized directory of `dotnet run` commands for every project |
-| [`Guides/CONSOLE_COMMANDS.md`](Guides/CONSOLE_COMMANDS.md) | PowerShell, `.NET CLI`, `Git`, and VS Code command reference |
+Completed assignments, Windows Forms applications, and challenge exercises for **MSSA CCAD** (Fabian Rollins).
 
 ---
 
