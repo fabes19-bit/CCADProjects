@@ -113,6 +113,20 @@ Completed assignments, Windows Forms applications, and challenge exercises for *
 | `Assignment5_2_3` | Question 3 | Print numbers from `n` to `1` using recursion |
 | `Assignment5_2_4` | Question 4 | Check whether a string is a Palindrome using recursion |
 
+### Assignment 5.3 — Greedy Arrays & Dynamic Programming
+| Project | Question | Topic |
+| :--- | :--- | :--- |
+| `Assignment5_3` | Combined Runner | Interactive menu for Assignment 5.3 questions |
+| `Assignment5_3_1` | Question 1 | Can Place Flowers (greedy no-adjacent-flowers check) |
+| `Assignment5_3_2` | Question 2 | Climbing Stairs (bottom-up Fibonacci DP in `O(1)` space) |
+
+### Assignment 5.4 — Recursive Digit Printing & Matrix Right Diagonal
+| Project | Question | Topic |
+| :--- | :--- | :--- |
+| `Assignment5_4` | Combined Runner | Interactive menu for Assignment 5.4 questions |
+| `Assignment5_4_1` | Question 1 | Display individual digits of a number using head recursion |
+| `Assignment5_4_2` | Question 2 | Sum of right diagonal elements of a square matrix (`matrix[i, size - 1 - i]`) |
+
 ---
 
 ## Challenge Questions
