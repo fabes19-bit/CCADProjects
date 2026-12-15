@@ -129,6 +129,25 @@ Completed assignments, Windows Forms applications, and challenge exercises for *
 
 ---
 
+## Data Structures and Algorithms — Week 6
+
+### Assignments 6.1 — Linked Lists & In-Place Array Compaction
+| Project | Question | Topic |
+| :--- | :--- | :--- |
+| `Assignment6_1` | Combined Runner | Interactive menu for Assignment 6.1 questions |
+| `Assignment6_1_1` | Question 1 | Custom singly linked list of houses (`HouseNode`, `HouseLinkedList`) + search by house number |
+| `Assignment6_1_2` | Question 2 | Explore C#'s built-in doubly `LinkedList<T>` class |
+| `Assignment6_1_3` | Question 3 | Move Zeroes in-place while maintaining relative order (`O(N)` time, `O(1)` space) |
+
+### Assignments 6.2 — Array-Backed Stack & Prefix/Suffix Products
+| Project | Question | Topic |
+| :--- | :--- | :--- |
+| `Assignment6_2` | Combined Runner | Interactive menu for Assignment 6.2 questions |
+| `Assignment6_2_1` | Question 1 | Implement Stack using an array (`ArrayStack` with Push, Pop, Peek, Overflow/Underflow) |
+| `Assignment6_2_2` | Question 2 | Product of Array Except Self in `O(N)` time without division |
+
+---
+
 ## Challenge Questions
 
 | Project | Topic |
