@@ -1,0 +1,15 @@
+C:\Users\Administrator\CCADProjects\Week6ChallengeLab\bin\Debug\net10.0\Week6ChallengeLab.exe
+C:\Users\Administrator\CCADProjects\Week6ChallengeLab\bin\Debug\net10.0\Week6ChallengeLab.deps.json
+C:\Users\Administrator\CCADProjects\Week6ChallengeLab\bin\Debug\net10.0\Week6ChallengeLab.runtimeconfig.json
+C:\Users\Administrator\CCADProjects\Week6ChallengeLab\bin\Debug\net10.0\Week6ChallengeLab.dll
+C:\Users\Administrator\CCADProjects\Week6ChallengeLab\bin\Debug\net10.0\Week6ChallengeLab.pdb
+C:\Users\Administrator\CCADProjects\Week6ChallengeLab\obj\Debug\net10.0\Week6ChallengeLab.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Administrator\CCADProjects\Week6ChallengeLab\obj\Debug\net10.0\Week6ChallengeLab.AssemblyInfoInputs.cache
+C:\Users\Administrator\CCADProjects\Week6ChallengeLab\obj\Debug\net10.0\Week6ChallengeLab.AssemblyInfo.cs
+C:\Users\Administrator\CCADProjects\Week6ChallengeLab\obj\Debug\net10.0\Week6ChallengeLab.csproj.CoreCompileInputs.cache
+C:\Users\Administrator\CCADProjects\Week6ChallengeLab\obj\Debug\net10.0\Week6ChallengeLab.sourcelink.json
+C:\Users\Administrator\CCADProjects\Week6ChallengeLab\obj\Debug\net10.0\Week6ChallengeLab.dll
+C:\Users\Administrator\CCADProjects\Week6ChallengeLab\obj\Debug\net10.0\refint\Week6ChallengeLab.dll
+C:\Users\Administrator\CCADProjects\Week6ChallengeLab\obj\Debug\net10.0\Week6ChallengeLab.pdb
+C:\Users\Administrator\CCADProjects\Week6ChallengeLab\obj\Debug\net10.0\Week6ChallengeLab.genruntimeconfig.cache
+C:\Users\Administrator\CCADProjects\Week6ChallengeLab\obj\Debug\net10.0\ref\Week6ChallengeLab.dll

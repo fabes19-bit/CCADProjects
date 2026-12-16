@@ -146,6 +146,11 @@ Completed assignments, Windows Forms applications, and challenge exercises for *
 | `Assignment6_2_1` | Question 1 | Implement Stack using an array (`ArrayStack` with Push, Pop, Peek, Overflow/Underflow) |
 | `Assignment6_2_2` | Question 2 | Product of Array Except Self in `O(N)` time without division |
 
+### Assignments 6.3 — Linked-List Call Queue (FIFO)
+| Project | Question | Topic |
+| :--- | :--- | :--- |
+| `Assignment6_3` | Question 1 | Customer Call Queue implemented with a custom linked list (`Caller`, `CallQueue : IEnumerable<Caller>`) supporting `Enqueue`, iteration, and `Dequeue` |
+
 ---
 
 ## Challenge Questions
@@ -156,3 +161,4 @@ Completed assignments, Windows Forms applications, and challenge exercises for *
 | `ChallengeQuestion2` | User ID & password login (3-attempt lockout) |
 | `ChallengeQuestion3` | Number & width descending triangle pattern |
 | `ChallengeQuestion4` | Student roll no, marks, total, percentage & division |
+| `Week6ChallengeLab` | Rotate an `n x n` 2D image matrix 90° clockwise strictly in-place (Transpose + Reverse Rows) |
